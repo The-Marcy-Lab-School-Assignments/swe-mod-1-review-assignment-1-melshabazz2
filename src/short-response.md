@@ -29,7 +29,20 @@ In your response, make sure to cover the following details:
 ### Response 1
 
 Your response...
+- An expression is any piece of code that produces a value.
+- A function call evaluates to whatever the function returns.
+ Ex: 
+ ```js 
+ const multiply = (num) => {
+  return num * 2
+ }
+ const result = multiply(2)
+ ```
+ - multiply will run, in the function num becomes 2 and is multiplied by 2 and the function will return 4.
 
+ - A function evaluates to undefined when:
+      - 1: when the function has no return statement
+      - 2: when a function has a return but doesnt return a value
 ---
 
 ## Prompt 2
@@ -74,6 +87,23 @@ console.log(userProfile); // reuben ogbonna (RO) - Age: 24
 ### Response 2
 
 ```
+---------------------------
+| getFirstLetter(name)   |  <-- currently running
+---------------------------
+| extractInitials(first, last) |
+---------------------------
+| buildProfile(firstName, lastName, age) |
+---------------------------
+| global execution context |
+---------------------------
+
+buildProfile = function
+createFullName = function
+extractInitials = function
+getFirstLetter = function
+userProfile = undefined   // waiting for buildProfile() to return
+
+
 Callstack: (recent calls at the top)
 ---------------------------
 [           ]
@@ -92,24 +122,24 @@ Global Scope:
 - userProfile = ?
 
 buildProfile() scope:
-- firstName = ?
-- lastName = ?
-- age = ?
-- fullName = ?
-- initials = ?
-- bio = ?
+- firstName = "reuben"
+- lastName = "ogbonna"
+- age = 24
+- fullName = "reuben ogbonna
+- initials = waiting
+- bio = undefined
 
 createFullName() scope:
 - (list any parameters/variables)
 
 extractInitials() scope:
-- first = ?
-- last = ?
-- firstInitial = ?
-- lastInitial = ?
+- first = "reuben"
+- last = "ogbonna"
+- firstInitial = waiting
+- lastInitial = undefined
 
 getFirstLetter() scope:
-- name = ?
+- name = "reuben"
 ```
 
 ---
@@ -148,6 +178,14 @@ console.log(count);
 ### Response 3
 
 Your response...
+- ``count`` in ``incrementA()`` refers to the global variable because there is no local variable with the same name. so the function updates the global count.
+
+- In ``incrementB()``, ``let count = 0`` creates a local variable.
+- This hides the global ``count``.
+- The local count is incremented.
+- When ``console.log(count)``runs it prints the global count which was never changed.
+
+- Example A updates the global scope and Example B updates a local scope, and does nothing to the global scope.
 
 ---
 
@@ -174,6 +212,12 @@ Which approach would you choose and why? In your answer, identify at least one p
 ### Response 4
 
 Your response...
+- The better approach to choose would be Approach B because:
+    - it avoids accidentally deleting anything. 
+    - creates a new aray
+    - good for debugging because yo never mutate the original array
+    - it also avoids the ``-1`` bug
+- Potential Bug: In approach A if the name is not found ``indexOf`` returns ``-1``
 
 ---
 
@@ -183,9 +227,9 @@ Label the basic array methods below with a 1-sentence description of what they d
 
 ### Response 5
 
-- `push(value)` - ???
-- `pop()` - ???
-- `shift()` - ???
-- `unshift(value)` - ???
-- `splice(index, deleteCount)` - ???
-- `slice(start, end)` - ???
+- `push(value)` -  adds a value to the end of the array. (mutating)
+- `pop()` - removes and returns the last item in the array. (mutating)
+- `shift()` - removes and returns the first item in the array. (mutating)
+- `unshift(value)` - adds a value to the beginning of the array. (mutating)
+- `splice(index, deleteCount)` - removes and/ or inserts elements at a specific position. (mutating)
+- `slice(start, end)` - returns a new array containing a portion of the original. (non-mutatiing)
